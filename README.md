@@ -1,1 +1,28 @@
-# toy-mo
+# TOY-MO
+
+Eleven interactive toy figures, hand-inked and isometric. An [OpenX](https://openx-mo.vercel.app) project.
+
+Open `index.html` in a browser — no build, no server needed. The toy fills the screen; tap the menu button (top right) to pick a toy and use its functions.
+
+## The toys
+
+| # | Toy | Play with |
+|---|-----|-----------|
+| 1 | Marble Run | Drop a marble, watch it roll down the track into the cup |
+| 2 | Cybertruck | Toggle headlights and the door |
+| 3 | Glow Clock | A live neon clock — change its glow colour |
+| 4 | Macintosh | Power on the old Mac, switch screens |
+| 5 | Concrete Model | Switch day and night, turn the lights on |
+| 6 | Playground | Push the swing, slide the ball, tip the seesaw |
+| 7 | Rubik's Cube | Turn the faces, shuffle it, solve it back |
+| 8 | Transformer | Press Transform and watch it change form |
+| 9 | LEGO | Tap the baseplate to build, switch colour and mode |
+| 10 | RC Car | Drive with the buttons or arrow keys |
+| 11 | Origami | Flap the crane, change its paper colour and pattern |
+
+## Details
+
+- Single self-contained HTML file, vanilla JS, no dependencies (except Google Fonts).
+- Dela Gothic One headlines, EN / 繁中 toggle, white / silver / black themes.
+- Saving a toy as a PNG is an OpenX Pro feature (shared `openx-pro` unlock).
+- Figures are drawn with the [Colorfigures](https://april-zhu.com/colorfigures) engine by April Zhu (MIT).
