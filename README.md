@@ -2,7 +2,7 @@
 
 Eleven interactive toy figures, hand-inked and isometric. An [OpenX](https://openx-mo.vercel.app) project.
 
-Open `index.html` in a browser — no build, no server needed. The toy fills the screen; tap the menu button (top right) to pick a toy and use its functions.
+Open `index.html` in a browser — no build, no server needed. The toy fills the screen; tap the menu button (top right) to pick a toy, and its function buttons sit at the bottom of the screen.
 
 ## The toys
 

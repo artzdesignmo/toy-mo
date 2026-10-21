@@ -26,13 +26,18 @@ button{font:inherit}
 .stage-card{position:fixed;inset:0;background:#f2efe7}
 #stage{width:100%;height:100%;display:block;overflow:visible}
 #stage [data-act]{cursor:pointer}
-.info{position:fixed;left:0;right:0;bottom:0;z-index:10;text-align:center;padding:8px 12px 12px;pointer-events:none}
+.bottom-ui{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 12px 10px;pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}
+.abtn{font-size:13px;font-weight:700;color:#231e16;background:#fffdf6;border:1.5px solid #231e16;border-radius:999px;padding:9px 16px;cursor:pointer;pointer-events:auto;box-shadow:2px 2px 0 #231e16}
+.abtn:hover{opacity:.85}
+.abtn.pro{border-style:dashed}
+.info{text-align:center;margin-top:8px}
 .hint{color:#857d6e;font-size:12px}
 .stats{display:flex;gap:16px;justify-content:center;margin-top:2px}
 .stat{display:flex;gap:5px;align-items:baseline}
 .stat .k{font-size:10px;letter-spacing:.1em;color:#857d6e;text-transform:uppercase}
 .stat .v{font-size:14px;font-weight:800;color:#231e16}
-.toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:45;display:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#fffdf6;border:1.5px solid #231e16;border-radius:8px;padding:6px 12px;box-shadow:2px 2px 0 #231e16;width:max-content;max-width:90%;text-align:center;color:#231e16}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:45;display:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#fffdf6;border:1.5px solid #231e16;border-radius:8px;padding:6px 12px;box-shadow:2px 2px 0 #231e16;width:max-content;max-width:90%;text-align:center;color:#231e16}
 .toast.show{display:block}
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
 .backdrop.show{opacity:1;pointer-events:auto}
@@ -79,9 +84,12 @@ button{font:inherit}
 <div class="stage-card">
 <svg id="stage" xmlns="http://www.w3.org/2000/svg"><defs id="fdefs"></defs><g id="art" filter="url(#hand)"></g></svg>
 </div>
+<div class="bottom-ui">
+<div class="acts" id="acts"></div>
 <div class="info">
 <div class="hint" id="hint"></div>
 <div class="stats" id="stats"></div>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="backdrop" id="backdrop"></div>
@@ -89,8 +97,6 @@ button{font:inherit}
 <div class="drawer-head"><h3 id="menuTitle">Menu</h3><div class="spacer"></div><button id="drawerClose" class="xbtn" title="Close">×</button></div>
 <div class="menu-sec" id="secToys">Toys</div>
 <div class="picker" id="picker"></div>
-<div class="menu-sec" id="secFuncs">Actions</div>
-<div class="acts" id="acts"></div>
 <div class="menu-sec" id="secSet">Settings</div>
 <div class="wob"><label id="wobLbl" for="wb">Hand-drawn wobble</label><input id="wb" type="range" min="0" max="7" step="0.1" value="2.4"></div>
 <div class="setrow">
@@ -517,7 +523,6 @@ const toySTR = {
   wob: { en: 'Hand-drawn wobble', zh: '手繪抖動' },
   menu: { en: 'Menu', zh: '功能表' },
   toys: { en: 'Toys', zh: '玩具' },
-  funcs: { en: 'Actions', zh: '功能' },
   settings: { en: 'Settings', zh: '設定' },
   savePng: { en: 'Save PNG (Pro)', zh: '存 PNG（Pro）' },
   proTitle: { en: 'Pro feature', zh: 'Pro 功能' },
@@ -608,7 +613,6 @@ function toyApplyLang() {
   document.getElementById('wobLbl').textContent = toyT(toySTR.wob);
   document.getElementById('menuTitle').textContent = toyT(toySTR.menu);
   document.getElementById('secToys').textContent = toyT(toySTR.toys);
-  document.getElementById('secFuncs').textContent = toyT(toySTR.funcs);
   document.getElementById('secSet').textContent = toyT(toySTR.settings);
   document.getElementById('langBtn').textContent = toyLang === 'zh' ? '中' : 'EN';
   document.getElementById('proTitle').textContent = toyT(toySTR.proTitle);
