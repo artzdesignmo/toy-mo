@@ -2,7 +2,7 @@
 
 Eleven interactive toy figures, hand-inked and isometric. An [OpenX](https://openx-mo.vercel.app) project.
 
-Open `index.html` in a browser — no build, no server needed. The toy fills the screen; tap the menu button (top right) to pick a toy, and its function buttons sit at the bottom of the screen.
+Open `index.html` in a browser — no build, no server needed. The toy fills the screen; tap the menu button (top right) to pick a toy, and its small function buttons sit on the left edge of the screen.
 
 Style: watercolour cardboard — flat stiff-card pieces pieced together into forms, with a watercolour wash, fine paper grain, and a soft card shadow lifting the whole assembly off the page.
 
@@ -27,5 +27,6 @@ Style: watercolour cardboard — flat stiff-card pieces pieced together into for
 - Single self-contained HTML file, vanilla JS, no dependencies (except Google Fonts).
 - Dela Gothic One headlines, EN / 繁中 toggle, white / silver / black themes.
 - Saving a toy as a PNG is an OpenX Pro feature (shared `openx-pro` unlock).
-- Changing a toy's material is an OpenX Pro feature (same unlock): Titanium, All glass, Water, Fire, Slime, Wood, Paper. Pick one in the menu under Settings → Material; Normal is always free.
+- Changing a toy's material is an OpenX Pro feature (same unlock): Titanium, All glass, Water, Fire, Slime, Wood, Paper. Pick one in the menu under Settings → Material; Normal is always free. The material recolours the model itself — there is no tint layer over the screen.
+- Uploading your own image to turn it into a cardboard grid model in the same style is an OpenX Pro feature (menu under Settings → Photo model). The image is processed on your device and never uploaded.
 - Figures are drawn with the [Colorfigures](https://april-zhu.com/colorfigures) engine by April Zhu (MIT).
