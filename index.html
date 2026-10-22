@@ -24,7 +24,30 @@ button{font:inherit}
 .icobtn svg{width:20px;height:20px}
 .xbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;cursor:pointer;background:transparent;color:var(--ink);font-size:20px;line-height:1}
 .stage-card{position:fixed;inset:0;background:#f2efe7}
-#stage{width:100%;height:100%;display:block;overflow:visible}
+.grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.6;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .36  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wash-warm{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93  0 0 0 0 .80  0 0 0 0 .55  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>")}
+.wash-cool{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='3' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .68  0 0 0 0 .80  0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>")}
+.veil{position:fixed;inset:0;z-index:4;pointer-events:none;background:rgba(255,251,243,.16)}
+.mat{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+.mat.on{display:block}
+.mat-titanium{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 45%,rgba(255,255,255,.08) 52%,transparent 66%);mix-blend-mode:overlay}
+.mat-glass{background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.55) 38%,rgba(255,255,255,.14) 48%,transparent 62%,rgba(255,255,255,.32) 76%,transparent 92%)}
+.mat-water{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.4) 55%,transparent 70%),rgba(30,110,190,.25)}
+.mat-fire{background:radial-gradient(ellipse at 50% 100%,rgba(255,120,30,.45),rgba(255,60,10,.2) 50%,transparent 75%),linear-gradient(180deg,rgba(255,200,80,.15),transparent 60%)}
+.mat-slime{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%),rgba(90,210,70,.22)}
+.mat-wood{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.4' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .35  0 0 0 0 .18  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");mix-blend-mode:multiply}
+.mat-paper{background:rgba(250,245,230,.28)}
+#stage{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="titanium"] #stage{filter:grayscale(1) contrast(1.15) brightness(1.05) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="glass"] #stage{opacity:.55;filter:drop-shadow(3px 4px 3px rgba(60,50,30,.12))}
+body[data-mat="water"] #stage{filter:saturate(1.25) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="fire"] #stage{filter:drop-shadow(0 0 18px rgba(255,110,20,.55)) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="slime"] #stage{filter:saturate(1.25) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="wood"] #stage{filter:sepia(.35) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+body[data-mat="paper"] #stage{filter:saturate(.55) brightness(1.03) contrast(.95) drop-shadow(3px 4px 3px rgba(60,50,30,.18))}
+.matrow{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{font-size:12px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.mchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #stage [data-act]{cursor:pointer}
 .bottom-ui{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 12px 10px;pointer-events:none}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}
@@ -84,6 +107,11 @@ button{font:inherit}
 <div class="stage-card">
 <svg id="stage" xmlns="http://www.w3.org/2000/svg"><defs id="fdefs"></defs><g id="art" filter="url(#hand)"></g></svg>
 </div>
+<div class="grain"></div>
+<div class="wash-warm"></div>
+<div class="wash-cool"></div>
+<div class="veil"></div>
+<div class="mat" id="matLayer"></div>
 <div class="bottom-ui">
 <div class="acts" id="acts"></div>
 <div class="info">
@@ -103,6 +131,8 @@ button{font:inherit}
 <button id="langBtn" class="setbtn" title="Language">EN</button>
 <button id="themeBtn" class="setbtn" title="Theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </div>
+<div class="menu-sec" id="secMat">Material</div>
+<div class="matrow" id="matRow"></div>
 </div>
 <div class="modal" id="proModal"><div class="modal-box">
 <h3 id="proTitle">Pro feature</h3>
@@ -524,6 +554,9 @@ const toySTR = {
   menu: { en: 'Menu', zh: '功能表' },
   toys: { en: 'Toys', zh: '玩具' },
   settings: { en: 'Settings', zh: '設定' },
+  mat: { en: 'Material', zh: '材質' },
+  proMatTitle: { en: 'Pro material', zh: 'Pro 材質' },
+  proMatText: { en: 'Changing a toy’s material is an OpenX Pro feature. Enter your Pro key to unlock it on this device.', zh: '轉換玩具材質係 OpenX Pro 功能。輸入你嘅 Pro key 喺呢部裝置解鎖。' },
   savePng: { en: 'Save PNG (Pro)', zh: '存 PNG（Pro）' },
   proTitle: { en: 'Pro feature', zh: 'Pro 功能' },
   proText: { en: 'Saving a toy as a PNG is an OpenX Pro feature. Enter your Pro key to unlock it on this device.', zh: '將玩具存做 PNG 係 OpenX Pro 功能。輸入你嘅 Pro key 喺呢部裝置解鎖。' },
@@ -545,7 +578,7 @@ function toyFrame(size) {
   const vbW = Math.max(bw / .92, bh / .92 / .75), vbH = vbW * .75;
   OX = (vbW - bw) / 2 - Math.min(...xs); OY = (vbH - bh) / 2 - Math.min(...ys);
   toyStage.setAttribute('viewBox', '0 0 ' + f(vbW) + ' ' + f(vbH));
-  INK_K = vbW / INK_REF_VB;
+  INK_K = vbW / INK_REF_VB * 1.25;
   document.getElementById('fdefs').innerHTML = filterFor(INK_K);
   const wb = document.getElementById('wb'), wob = document.getElementById('wob');
   if (wb && wob) wob.setAttribute('scale', (wb.value * INK_K).toFixed(2));
@@ -614,6 +647,7 @@ function toyApplyLang() {
   document.getElementById('menuTitle').textContent = toyT(toySTR.menu);
   document.getElementById('secToys').textContent = toyT(toySTR.toys);
   document.getElementById('secSet').textContent = toyT(toySTR.settings);
+  document.getElementById('secMat').textContent = toyT(toySTR.mat);
   document.getElementById('langBtn').textContent = toyLang === 'zh' ? '中' : 'EN';
   document.getElementById('proTitle').textContent = toyT(toySTR.proTitle);
   document.getElementById('proText').textContent = toyT(toySTR.proText);
@@ -621,6 +655,7 @@ function toyApplyLang() {
   document.getElementById('proGet').textContent = toyT(toySTR.getKey);
   document.getElementById('proClose').textContent = toyT(toySTR.close);
   if (toyCur) { toyNameEl.textContent = toyT(toyCur.name); toyRenderPicker(); toyRenderActions(); toyRender(); }
+  toyRenderMats();
 }
 function toyIsPro() { try { return localStorage.getItem('openx-pro-ok') === '1'; } catch (e) { return false; } }
 function toySavePNG() {
@@ -647,7 +682,51 @@ function toySavePNG() {
 }
 function toyProPNG() {
   if (toyIsPro()) return toySavePNG();
+  toyOpenPro('png');
+}
+const toyMATS = [
+  { id: 'normal', name: { en: 'Normal', zh: '正常' } },
+  { id: 'titanium', name: { en: 'Titanium', zh: '鈦金屬' } },
+  { id: 'glass', name: { en: 'All glass', zh: '全玻璃' } },
+  { id: 'water', name: { en: 'Water', zh: '水態' } },
+  { id: 'fire', name: { en: 'Fire', zh: '火態' } },
+  { id: 'slime', name: { en: 'Slime', zh: '史萊姆' } },
+  { id: 'wood', name: { en: 'Wood', zh: '木質' } },
+  { id: 'paper', name: { en: 'Paper', zh: '紙質' } },
+];
+let toyMatMode = 'normal', toyPendingMat = null;
+try { toyMatMode = localStorage.getItem('toy-mo-mat') || 'normal'; } catch (e) {}
+if (toyMatMode !== 'normal' && !toyIsPro()) toyMatMode = 'normal';
+function toyApplyMat() {
+  if (toyMatMode === 'normal') delete document.body.dataset.mat;
+  else document.body.dataset.mat = toyMatMode;
+  document.getElementById('matLayer').className = 'mat' + (toyMatMode === 'normal' ? '' : ' on mat-' + toyMatMode);
+}
+function toySetMat(id) {
+  toyMatMode = id;
+  try { localStorage.setItem('toy-mo-mat', id); } catch (e) {}
+  toyApplyMat(); toyRenderMats();
+}
+function toyRenderMats() {
+  const row = document.getElementById('matRow');
+  if (!row) return;
+  row.innerHTML = '';
+  toyMATS.forEach(mt => {
+    const b = document.createElement('button');
+    b.className = 'mchip' + (mt.id === toyMatMode ? ' on' : '');
+    b.textContent = toyT(mt.name);
+    b.onclick = () => {
+      if (mt.id === 'normal') return toySetMat('normal');
+      if (!toyIsPro()) { toyPendingMat = mt.id; return toyOpenPro('mat'); }
+      toySetMat(mt.id);
+    };
+    row.appendChild(b);
+  });
+}
+function toyOpenPro(kind) {
   document.getElementById('proMsg').textContent = '';
+  document.getElementById('proTitle').textContent = toyT(kind === 'mat' ? toySTR.proMatTitle : toySTR.proTitle);
+  document.getElementById('proText').textContent = toyT(kind === 'mat' ? toySTR.proMatText : toySTR.proText);
   document.getElementById('proModal').classList.add('open');
 }
 async function toyUnlock() {
@@ -661,7 +740,8 @@ async function toyUnlock() {
     if (j.valid) {
       try { localStorage.setItem('openx-pro-ok', '1'); localStorage.setItem('openx-pro', key); } catch (e) {}
       document.getElementById('proModal').classList.remove('open');
-      toySavePNG();
+      if (toyPendingMat) { const pm = toyPendingMat; toyPendingMat = null; toySetMat(pm); }
+      else toySavePNG();
     } else msg.textContent = toyT(toySTR.badKey);
   } catch (e) { msg.textContent = toyT(toySTR.netErr); }
 }
@@ -692,6 +772,16 @@ const toyPtInQuad = (pt, quad) => {
   const inTri = (p, a, b, c) => { const d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a); const ng = (d1 < 0) || (d2 < 0) || (d3 < 0), ps = (d1 > 0) || (d2 > 0) || (d3 > 0); return !(ng && ps); };
   return inTri(pt, quad[0], quad[1], quad[2]) || inTri(pt, quad[0], quad[2], quad[3]);
 };
+const toyStreak = (pts3, w, op) => '<path d="' + pd(pts3, false) + '" stroke="#ffffff" stroke-width="' + w + '" opacity="' + op + '" fill="none" stroke-linecap="round"/>';
+const toyGlass = (pts3, op) => '<path d="' + pd(pts3) + '" fill="#cfe9f0" opacity="' + (op || .35) + '"/>';
+const toyArc = (cx, cy, r, a0, a1, stroke, op, w) => {
+  let d = '';
+  for (let a = a0; a <= a1; a += 10) {
+    const rad = a * Math.PI / 180, x = cx + r * Math.cos(rad), y = cy - r * Math.sin(rad);
+    d += (a === a0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + w + '" opacity="' + op + '" stroke-linecap="round"/>';
+};
 
 /* ================= 01 · Marble Run 彈珠軌道 ================= */
 const mbCols = ['#e2483d', '#f4b829', '#43c25c', '#5a82c6', '#f3a6bb', '#ff7a3d'];
@@ -712,16 +802,22 @@ const mbMarble = (p3, col) => {
 const mbScene = (st, m) => {
   let s = '';
   s += board(2, 2, 78, 78, 4, 6, WOOD);
-  s += castShadow([[22, 34, 4], [58, 34, 4], [58, 46, 4], [22, 46, 4], [40, 40, 96]], 4, boardTop(2, 2, 78, 78, 4, 6));
+  s += castShadow([[22, 34, 4], [58, 34, 4], [58, 46, 4], [22, 46, 4], [40, 40, 108]], 4, boardTop(2, 2, 78, 78, 4, 6));
   s += rod([22, 40, 4], [22, 40, 96], 2, METAL) + rod([58, 40, 4], [58, 40, 96], 2, METAL);
+  s += rod([22, 40, 96], [22, 40, 108], .8, DARK);
+  s += shape([[22, 40, 108], [22, 40, 102], [30, 40, 105]], '#e2483d', 1);
+  s += rod([26, 40, 108], [26, 40, 94], 7, matOf('#f4b829'), toneI, 1, 2);
   const mbRamp = (a, b) => {
     const q = [[a[0], 34, a[2]], [b[0], 34, b[2]], [b[0], 46, b[2]], [a[0], 46, a[2]]];
     return shape(q, m.l, 1.2) + line([[a[0], 34, a[2] + 1.5], [b[0], 34, b[2] + 1.5]], 1) + line([[a[0], 46, a[2] + 1.5], [b[0], 46, b[2] + 1.5]], 1);
   };
   s += mbRamp([26, 40, 94], [54, 40, 82]) + mbRamp([54, 40, 72], [26, 40, 62]) + mbRamp([26, 40, 52], [54, 40, 42]);
-  s += box(48, 34, 4, 60, 46, 16, METAL, tone);
+  s += box(48, 34, 4, 60, 46, 5.5, METAL, tone);
   const mbCupPos = [[51, 38, 20], [56, 38, 20], [51, 43, 20], [56, 43, 20], [53, 40, 24]];
   st.cup.forEach((col, i) => { s += mbMarble(mbCupPos[i], col); });
+  s += toyGlass(on(PX(60.4), rectUV(34, 5.5, 46, 20)), .35);
+  s += toyGlass(on(PY(46.4), rectUV(48, 5.5, 60, 20)), .3);
+  s += toyStreak([[60.6, 37, 8], [60.6, 43, 17]], 1.6, .4);
   if (st.roll != null) s += mbMarble(mbPointAt(st.roll), st.rollCol);
   return s;
 };
@@ -742,9 +838,18 @@ const ctScene = (st, m) => {
   s += board(5, 25, 115, 75, 3, 4, DARK);
   s += castShadow([[30, 30, 3], [90, 30, 3], [90, 60, 3], [30, 60, 3], [60, 60, 32]], 3, boardTop(5, 25, 115, 75, 3, 4));
   s += box(30, 30, 3, 90, 60, 18, METAL, tone);
+  s += box(90, 32, 3, 94, 58, 10, matOf('#26231f'), tone);
+  s += box(26, 32, 3, 30, 58, 10, matOf('#26231f'), tone);
   s += shape(on(PY(60), [[45, 18], [60, 30], [75, 30], [85, 18]]), '#20241f', 1.2);
   s += shape([[60, 35, 30], [75, 35, 30], [75, 55, 30], [60, 55, 30]], METAL.l, 1);
   s += shape([[75, 35, 30], [85, 35, 18], [85, 55, 18], [75, 55, 30]], METAL.l, 1);
+  s += toyGlass([[76.5, 38, 28.2], [83.5, 38, 19.8], [83.5, 52, 19.8], [76.5, 52, 28.2]], .35);
+  s += toyStreak([[77, 40, 27], [83, 50, 21]], 1.4, .4);
+  s += toyStreak([[50, 60.6, 20], [80, 60.6, 28]], 1.6, .4);
+  s += box(70, 60, 22, 74, 63, 25, METAL, tone);
+  s += rod([68, 35, 30.5], [68, 55, 30.5], 1, DARK);
+  s += ink(pd(on(PY(60.6), arcUV(40, 11, 10, 0, 180, 10)), false), 1.2);
+  s += ink(pd(on(PY(60.6), arcUV(78, 11, 10, 0, 180, 10)), false), 1.2);
   s += shape(on(PY(60.5), ellUV(40, 11, 8, 8)), '#26231f', 1.2) + shape(on(PY(60.5), ellUV(40, 11, 3.5, 3.5)), METAL.l, 1);
   s += shape(on(PY(60.5), ellUV(78, 11, 8, 8)), '#26231f', 1.2) + shape(on(PY(60.5), ellUV(78, 11, 3.5, 3.5)), METAL.l, 1);
   if (st.door) {
@@ -763,8 +868,11 @@ const ctScene = (st, m) => {
 const gcCols = ['#22d3ee', '#ff2d78', '#39ff88', '#ffb020'];
 const gcScene = (st, m) => {
   let s = toyGlowFilter;
+  s += box(32, 37, 0, 36, 43, 4, DARK, tone);
+  s += box(44, 37, 0, 48, 43, 4, DARK, tone);
   s += box(30, 35, 4, 50, 45, 10, DARK, tone);
   s += rod([40, 40, 10], [40, 40, 26], 1.5, DARK);
+  s += cyl(40, 40, 94, 98, 3, METAL);
   const now = new Date();
   const hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
   const c = P(40, 40, 60), cx = c[0], cy = c[1], col = gcCols[st.ci % gcCols.length];
@@ -778,12 +886,15 @@ const gcScene = (st, m) => {
     ticks += '<line x1="' + f(cx + 28 * Math.sin(a)) + '" y1="' + f(cy - 28 * Math.cos(a)) + '" x2="' + f(cx + 31 * Math.sin(a)) + '" y2="' + f(cy - 31 * Math.cos(a)) + '" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round"/>';
   }
   s += '<g filter="url(#toyGlow)">'
+    + '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="37" fill="none" stroke="#8a867e" stroke-width="1"/>'
     + '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="34" fill="#101018" stroke="' + col + '" stroke-width="3"/>'
     + ticks
     + hand(((hh % 12) + mm / 60) * 30, 16, 3.4, col)
     + hand((mm + ss / 60) * 6, 24, 2.4, col)
     + hand(ss * 6, 27, 1.2, '#ffffff')
     + '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="2.6" fill="' + col + '"/></g>';
+  s += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="34" fill="#cfe9f0" opacity=".15"/>';
+  s += toyArc(cx, cy, 26, 100, 150, '#ffffff', .4, 2);
   return s;
 };
 
@@ -812,8 +923,12 @@ const mcScene = (st, m) => {
       s += '<path d="M' + f(q[0] - 14) + ' ' + f(q[1] + 6) + ' L' + f(q[0] - 6) + ' ' + f(q[1] - 8) + ' L' + f(q[0] + 2) + ' ' + f(q[1] + 4) + ' L' + f(q[0] + 10) + ' ' + f(q[1] - 6) + ' L' + f(q[0] + 15) + ' ' + f(q[1] + 6) + '" fill="none" stroke="#8af0ae" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
     }
   }
+  s += toyStreak([[55.6, 30, 56], [55.6, 50, 38]], 1.6, .22);
   s += box(55, 25, 3, 78, 55, 8, matOf('#d8d0b8'), tone);
-  s += line([[58, 28, 8.2], [58, 52, 8.2]], .8) + line([[63, 28, 8.2], [63, 52, 8.2]], .8) + line([[68, 28, 8.2], [68, 52, 8.2]], .8);
+  s += line([[58, 28, 8.2], [58, 52, 8.2]], .8) + line([[63, 28, 8.2], [63, 52, 8.2]], .8) + line([[68, 28, 8.2], [68, 52, 8.2]], .8) + line([[73, 28, 8.2], [73, 52, 8.2]], .8);
+  s += line([[55, 30, 8.2], [78, 30, 8.2]], .8) + line([[55, 35, 8.2], [78, 35, 8.2]], .8) + line([[55, 40, 8.2], [78, 40, 8.2]], .8) + line([[55, 45, 8.2], [78, 45, 8.2]], .8) + line([[55, 50, 8.2], [78, 50, 8.2]], .8);
+  s += box(80, 30, 3, 88, 40, 6, matOf('#d8d0b8'), tone);
+  s += line([[80, 35, 4], [78, 35, 4]], .8);
   return s;
 };
 
@@ -823,8 +938,14 @@ const cmWin = (st, m) => {
   let s = '';
   [20, 30, 40, 50].forEach(z => {
     const col = (st.night && st.lit) ? '#ffd76a' : '#2c2a26';
-    s += shape(on(PX(55.4), rectUV(34, z, 51, z + 4)), col, .8);
-    s += shape(on(PY(55.4), rectUV(34, z, 51, z + 4)), col, .8);
+    if (z === 50 && !st.night) {
+      s += toyGlass(on(PX(55.4), rectUV(34, z, 51, z + 4)), .4);
+      s += toyGlass(on(PY(55.4), rectUV(34, z, 51, z + 4)), .35);
+      s += toyStreak([[55.6, 36, z + 1], [55.6, 49, z + 3]], 1.4, .4);
+    } else {
+      s += shape(on(PX(55.4), rectUV(34, z, 51, z + 4)), col, .8);
+      s += shape(on(PY(55.4), rectUV(34, z, 51, z + 4)), col, .8);
+    }
   });
   return s;
 };
@@ -832,10 +953,18 @@ const cmScene = (st, m) => {
   const cc = st.night ? cmDark : cmConc, cc2 = st.night ? matOf('#5d5850') : cmConc2;
   let s = '';
   s += board(10, 10, 90, 90, 3, 4, BOARD);
-  s += castShadow([[30, 30, 3], [75, 30, 3], [75, 60, 3], [30, 60, 3], [42, 42, 62]], 3, boardTop(10, 10, 90, 90, 3, 4));
+  s += castShadow([[30, 30, 3], [75, 30, 3], [75, 60, 3], [30, 60, 3], [42, 42, 72]], 3, boardTop(10, 10, 90, 90, 3, 4));
   [[34, 34], [34, 51], [51, 34], [51, 51]].forEach(p => { s += cyl(p[0], p[1], 3, 16, 2.5, cc); });
   s += box(30, 30, 16, 55, 55, 62, cc, tone);
   s += box(55, 35, 3, 75, 60, 40, cc2, tone);
+  s += box(35, 35, 62, 50, 50, 67, cc, tone);
+  s += cyl(42, 42, 67, 72, 3.5, cc2);
+  s += box(20, 40, 3, 30, 44, 6, WOOD, tone);
+  [[20, 75], [78, 20]].forEach(p => {
+    s += rod([p[0], p[1], 3], [p[0], p[1], 12], 1, matOf('#8e6236'));
+    s += toyCirc([p[0], p[1], 15], 6, '#5da24a');
+    s += toyCirc([p[0] - 3, p[1], 18], 4, '#6fbf5a');
+  });
   s += cmWin(st, m);
   if (st.night) {
     const mq = P(42, 42, 66);
@@ -871,6 +1000,15 @@ const pgScene = (st, m) => {
   s += line([[ssP1[0], ssP1[1], ssP1[2]], [ssP2[0], ssP2[1], ssP2[2]]], 2.2);
   s += box(ssP1[0] - 2, ssP1[1] - 2, ssP1[2], ssP1[0] + 2, ssP1[1] + 2, ssP1[2] + 1.5, matOf('#f4b829'), tone);
   s += box(ssP2[0] - 2, ssP2[1] - 2, ssP2[2], ssP2[0] + 2, ssP2[1] + 2, ssP2[2] + 1.5, matOf('#5a82c6'), tone);
+  [[20, 60], [32, 60], [20, 72], [32, 72]].forEach(p => { s += rod([p[0], p[1], 3], [p[0], p[1], 18], 1, METAL); });
+  s += rod([20, 60, 18], [32, 60, 18], 1, METAL) + rod([32, 60, 18], [32, 72, 18], 1, METAL) + rod([32, 72, 18], [20, 72, 18], 1, METAL) + rod([20, 72, 18], [20, 60, 18], 1, METAL);
+  s += box(15, 80, 3, 35, 90, 6, matOf('#e8d9a8'), tone);
+  s += cyl(25, 85, 6, 10, 3, matOf('#e2483d'));
+  for (let x = 10; x <= 90; x += 10) s += rod([x, 8, 3], [x, 8, 8], .8, WOOD);
+  s += line([[10, 8, 6], [90, 8, 6]], 1) + line([[10, 8, 7.5], [90, 8, 7.5]], 1);
+  s += shape(on(PZ(3), ellUV(45, 45, 11, 11)), METAL.l, 1);
+  s += toyCirc([45, 45, 10], 4, '#e2483d');
+  { const bp = P(45, 45, 16); s += '<circle cx="' + f(bp[0]) + '" cy="' + f(bp[1]) + '" r="13.5" fill="#cfe9f0" opacity=".35"/>'; s += toyArc(bp[0], bp[1], 9, 100, 160, '#ffffff', .4, 2); }
   if (st.ball) {
     const bp = st.ball;
     const q = P(bp[0], bp[1], bp[2]);
@@ -922,12 +1060,21 @@ const rkScene = (st, m) => {
   let s = '';
   s += board(15, 15, 65, 65, 3, 4, BOARD);
   s += castShadow([[25, 25, 3], [55, 25, 3], [55, 55, 3], [25, 55, 3], [40, 40, 33]], 3, boardTop(15, 15, 65, 65, 3, 4));
+  s += cyl(40, 40, 3, 4.5, 30, METAL);
+  s += box(17, 17, 3, 25, 25, 11, DARK, tone);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+    s += shape(on(PZ(11.4), rectUV(17 + c * 4 + 0.4, 17 + r * 4 + 0.4, 17 + c * 4 + 3.6, 17 + r * 4 + 3.6)), '#f2f2f2', 0);
+    s += shape(on(PY(25.4), rectUV(17 + c * 4 + 0.4, 3 + r * 4 + 0.4, 17 + c * 4 + 3.6, 3 + r * 4 + 3.6)), '#5a82c6', 0);
+    s += shape(on(PX(25.4), rectUV(17 + c * 4 + 0.4, 3 + r * 4 + 0.4, 17 + c * 4 + 3.6, 3 + r * 4 + 3.6)), '#e2483d', 0);
+  }
   s += box(25, 25, 3, 55, 55, 33, DARK, tone);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
     s += shape(on(PZ(33.4), rectUV(25 + c * 10 + 0.5, 25 + r * 10 + 0.5, 25 + c * 10 + 9.5, 25 + r * 10 + 9.5)), st.U[r][c], 0);
     s += shape(on(PY(55.4), rectUV(25 + c * 10 + 0.5, 3 + r * 10 + 0.5, 25 + c * 10 + 9.5, 3 + r * 10 + 9.5)), st.L[r][c], 0);
     s += shape(on(PX(55.4), rectUV(25 + c * 10 + 0.5, 3 + r * 10 + 0.5, 25 + c * 10 + 9.5, 3 + r * 10 + 9.5)), st.F[r][c], 0);
   }
+  s += toyGlass(on(PX(55.5), [[28, 8], [36, 30], [44, 30], [36, 8]]), .18);
+  s += toyGlass(on(PZ(33.5), [[28, 28], [36, 44], [44, 44], [36, 28]]), .18);
   return s;
 };
 
@@ -956,6 +1103,17 @@ const tfScene = (st, m) => {
   [[20, 30], [52, 30], [20, 46], [52, 46]].forEach(w => {
     s += tfLerpBox([w[0], w[1], 4, w[0] + 8, w[1] + 4, 10], [w[0], w[1], 4, w[0] + 8, w[1] + 4, 10], t, matOf('#26231f'), 2);
   });
+  s += '<g opacity="' + (1 - t).toFixed(2) + '">'
+    + box(22, 30, 40, 32, 38, 46, matOf('#f4b829'), tone) + box(48, 42, 40, 58, 50, 46, matOf('#f4b829'), tone)
+    + box(23, 33, 16, 29, 39, 22, METAL, tone) + box(51, 41, 16, 57, 47, 22, METAL, tone)
+    + box(31, 31, 2, 39, 41, 5, matOf('#26231f'), tone) + box(41, 39, 2, 49, 49, 5, matOf('#26231f'), tone)
+    + rod([40, 40, 52], [40, 40, 57], .7, METAL) + '</g>';
+  s += '<g opacity="' + t.toFixed(2) + '">'
+    + box(18, 30, 14, 22, 50, 16, matOf('#26231f'), tone)
+    + toyGlass(on(PY(46.4), rectUV(34, 16, 46, 20)), .4)
+    + toyStreak([[35, 46.6, 17], [45, 46.6, 19]], 1.2, .4)
+    + shape(on(PX(62.4), rectUV(32, 8, 36, 10)), '#fff6c8', 1)
+    + shape(on(PX(62.4), rectUV(44, 8, 48, 10)), '#fff6c8', 1) + '</g>';
   return s;
 };
 const tfTransform = (st, ui) => {
@@ -970,9 +1128,9 @@ const tfTransform = (st, ui) => {
 };
 
 /* ================= 09 · LEGO 樂高 ================= */
-const lgCols = ['#e2483d', '#f4b829', '#43c25c', '#5a82c6', '#f3a6bb', '#ffffff'];
-const lgColNames = [{ en: 'Red', zh: '紅' }, { en: 'Yellow', zh: '黃' }, { en: 'Green', zh: '綠' }, { en: 'Blue', zh: '藍' }, { en: 'Pink', zh: '粉紅' }, { en: 'White', zh: '白' }];
-const lgFreshGrid = () => ({ '3,3': ['#e2483d'], '4,3': ['#e2483d', '#f4b829'], '5,3': ['#e2483d'], '3,4': ['#5a82c6'], '4,4': ['#f4b829'], '5,4': ['#5a82c6'] });
+const lgCols = ['#e2483d', '#f4b829', '#43c25c', '#5a82c6', '#f3a6bb', '#ffffff', 'glass'];
+const lgColNames = [{ en: 'Red', zh: '紅' }, { en: 'Yellow', zh: '黃' }, { en: 'Green', zh: '綠' }, { en: 'Blue', zh: '藍' }, { en: 'Pink', zh: '粉紅' }, { en: 'White', zh: '白' }, { en: 'Glass', zh: '玻璃' }];
+const lgFreshGrid = () => ({ '3,3': ['#e2483d'], '4,3': ['#e2483d', 'glass'], '5,3': ['#e2483d'], '3,4': ['#5a82c6'], '4,4': ['#f4b829'], '5,4': ['#5a82c6'], '5,5': ['glass'] });
 const lgScene = (st, m) => {
   let s = '';
   s += board(10, 10, 90, 90, 3, 4, matOf('#5da24a'));
@@ -983,7 +1141,8 @@ const lgScene = (st, m) => {
     const x0 = 10 + i * 10, y0 = 10 + j * 10, cx = x0 + 5, cy = y0 + 5;
     st.grid[k].forEach((col, kk) => {
       const z0 = 3 + kk * 8, z1 = z0 + 8;
-      parts.push({ at: [cx, cy, z1], svg: box(x0 + 0.4, y0 + 0.4, z0, x0 + 9.6, y0 + 9.6, z1, matOf(col), tone) + cyl(cx, cy, z1, z1 + 3, 2.2, matOf(col), toneI, 1, 12) });
+      const mm = col === 'glass' ? CLEAR : matOf(col);
+      parts.push({ at: [cx, cy, z1], svg: box(x0 + 0.4, y0 + 0.4, z0, x0 + 9.6, y0 + 9.6, z1, mm, tone) + cyl(cx, cy, z1, z1 + 3, 2.2, mm, toneI, 1, 12) });
     });
   });
   s += byDepth(parts);
@@ -1030,13 +1189,21 @@ const carScene = (st, m) => {
   [[30, 30], [90, 30], [30, 90], [90, 90]].forEach(p => { s += rod([p[0], p[1], 3], [p[0], p[1], 14], 4, matOf('#ff7a3d'), toneI, 1, 0.5); });
   const cs = Math.cos(st.th), sn = Math.sin(st.th);
   s += toyRBox(st.cx, st.cy, st.th, 46, 24, 3, 13, matOf('#e2483d'));
+  s += toyRBox(st.cx, st.cy, st.th, 46, 6, 13, 13.8, matOf('#f2f2f2'));
   s += toyRBox(st.cx, st.cy, st.th, 20, 20, 13, 21, matOf('#5a82c6'), -4, 0);
+  s += toyRBox(st.cx, st.cy, st.th, 14, 14, 21, 24, CLEAR, -4, 0);
   [[15, 11], [15, -11], [-15, 11], [-15, -11]].forEach(w => {
     s += toyRBox(st.cx, st.cy, st.th, 10, 4, 3, 7, matOf('#26231f'), w[0], w[1]);
   });
+  s += toyRBox(st.cx, st.cy, st.th, 6, 26, 3, 9, matOf('#26231f'), 24, 0);
+  s += toyRBox(st.cx, st.cy, st.th, 6, 26, 3, 9, matOf('#26231f'), -24, 0);
+  s += toyRBox(st.cx, st.cy, st.th, 4, 4, 14, 18, METAL, 8, 13);
+  s += toyRBox(st.cx, st.cy, st.th, 4, 4, 14, 18, METAL, 8, -13);
+  s += toyRBox(st.cx, st.cy, st.th, 4, 24, 13, 15, matOf('#26231f'), -22, 0);
   [[23, 8], [23, -8]].forEach(o => {
     const px = st.cx + o[0] * cs - o[1] * sn, py = st.cy + o[0] * sn + o[1] * cs;
-    s += toyCirc([px, py, 10], 2.5, '#fff6c8');
+    s += toyCirc([px, py, 10], 2.8, '#cfe9f0');
+    s += toyCirc([px, py, 10], 1.4, '#ffffff');
   });
   const rx = st.cx - 12 * cs, ry = st.cy - 12 * sn;
   s += rod([rx, ry, 21], [rx, ry, 29], 0.8, DARK);
@@ -1053,24 +1220,36 @@ const carKey = (key, st, ui) => {
 
 /* ================= 11 · Origami 自定折紙 ================= */
 const ogCols = ['#e2483d', '#f4b829', '#5a82c6', '#f3a6bb', '#43c25c', '#ffffff'];
+const ogCrane = (cx, cy, s, flap, paperMat, paperCol) => {
+  const X = dx => cx + dx * s, Y = dy => cy + dy * s, Z = dz => 3 + (dz - 3) * s;
+  const tipZ = Z(30) + Math.sin(flap) * 9 * s;
+  let c = '';
+  c += rod([X(-3), Y(-2), 3], [X(-3), Y(-2), Z(26)], Math.max(.5, .8 * s), DARK);
+  c += rod([X(1), Y(2), 3], [X(1), Y(2), Z(26)], Math.max(.5, .8 * s), DARK);
+  c += shape([[X(-7), Y(4), Z(30)], [X(-7), Y(-4), Z(30)], [X(-17), Y(0), Z(33)]], paperCol, 1);
+  c += shape([[X(5), Y(-4), Z(30)], [X(-9), Y(-4), Z(30)], [X(-2), Y(-22), tipZ]], paperCol, 1);
+  c += line([[X(2), Y(-4), Z(30)], [X(-2), Y(-18), tipZ]], .7);
+  c += line([[X(-4), Y(-4), Z(30)], [X(-2), Y(-18), tipZ]], .7);
+  c += box(X(-7), Y(-4), Z(26), X(7), Y(4), Z(30), paperMat, tone);
+  c += shape([[X(5), Y(4), Z(30)], [X(-9), Y(4), Z(30)], [X(-2), Y(22), tipZ]], paperCol, 1);
+  c += line([[X(2), Y(4), Z(30)], [X(-2), Y(18), tipZ]], .7);
+  c += line([[X(-4), Y(4), Z(30)], [X(-2), Y(18), tipZ]], .7);
+  c += rod([X(5), Y(0), Z(30)], [X(13), Y(0), Z(38)], Math.max(.6, 1.2 * s), paperMat);
+  c += box(X(11), Y(-2), Z(38), X(15), Y(2), Z(41), paperMat, tone);
+  c += rod([X(15), Y(0), Z(39.5)], [X(19), Y(0), Z(39)], Math.max(.5, 1 * s), matOf('#f4b829'), toneI, 1, Math.max(.1, .2 * s));
+  return c;
+};
 const ogScene = (st, m) => {
   const col = ogCols[st.ci % ogCols.length];
   let s = '';
   s += board(10, 10, 70, 70, 3, 4, WOOD);
-  s += castShadow([[34, 36, 3], [48, 36, 3], [48, 44, 3], [34, 44, 3], [40, 40, 45]], 3, boardTop(10, 10, 70, 70, 3, 4));
+  s += castShadow([[34, 36, 3], [48, 36, 3], [48, 44, 3], [34, 44, 3], [40, 40, 45], [49, 44, 3], [68, 44, 3], [68, 68, 3], [49, 68, 3]], 3, boardTop(10, 10, 70, 70, 3, 4));
   if (st.pi === 1) s += '<pattern id="ogPat" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="' + col + '"/><path d="M0 9L9 0" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/></pattern>';
   if (st.pi === 2) s += '<pattern id="ogPat" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="' + col + '"/><circle cx="3" cy="3" r="1.8" fill="rgba(255,255,255,.6)"/><circle cx="8" cy="8" r="1.8" fill="rgba(255,255,255,.6)"/></pattern>';
   const paperMat = st.pi === 0 ? matOf(col) : { l: 'url(#ogPat)', m: 'url(#ogPat)', d: 'url(#ogPat)' };
   const paperCol = st.pi === 0 ? col : 'url(#ogPat)';
-  s += rod([38, 38, 3], [38, 38, 26], 0.8, DARK) + rod([42, 42, 3], [42, 42, 26], 0.8, DARK);
-  const tipZ = 30 + Math.sin(st.flap) * 9;
-  s += shape([[34, 44, 30], [34, 36, 30], [24, 40, 33]], paperCol, 1);
-  s += shape([[46, 36, 30], [32, 36, 30], [39, 18, tipZ]], paperCol, 1);
-  s += box(34, 36, 26, 48, 44, 30, paperMat, tone);
-  s += shape([[46, 44, 30], [32, 44, 30], [39, 62, tipZ]], paperCol, 1);
-  s += rod([46, 40, 30], [54, 40, 38], 1.2, paperMat);
-  s += box(52, 38, 38, 56, 42, 41, paperMat, tone);
-  s += rod([56, 40, 39.5], [60, 40, 39], 1, matOf('#f4b829'), toneI, 1, 0.2);
+  s += ogCrane(40, 40, 1, st.flap, paperMat, paperCol);
+  s += ogCrane(58, 56, .55, st.flap, paperMat, paperCol);
   return s;
 };
 const ogFlap = (st, ui) => {
@@ -1085,7 +1264,7 @@ const ogFlap = (st, ui) => {
 
 /* ================= toy directory ================= */
 const TOY_DEFS = [
-  { id: 'marble', name: { en: 'Marble Run', zh: '彈珠軌道' }, hint: { en: 'Drop a marble and watch it roll down the track.', zh: '撳放彈珠，睇住粒珠碌落去。' }, size: [80, 80, 100],
+  { id: 'marble', name: { en: 'Marble Run', zh: '彈珠軌道' }, hint: { en: 'Drop a marble and watch it roll down the track.', zh: '撳放彈珠，睇住粒珠碌落去。' }, size: [80, 80, 112],
     init: () => ({ cup: [], roll: null, rollCol: null, ci: 0 }), scene: mbScene,
     stats: st => [{ label: { en: 'In cup', zh: '杯入面' }, value: st.cup.length }],
     actions: [
@@ -1110,7 +1289,7 @@ const TOY_DEFS = [
       { label: { en: 'Power', zh: '開關機' }, fn: (st) => { st.on = !st.on; } },
       { label: { en: 'Screen', zh: '換畫面' }, fn: (st, ui) => { if (!st.on) return ui.flash(toyLang === 'zh' ? '開機先' : 'Power it on first'); st.si = (st.si + 1) % mcScreens.length; } },
     ] },
-  { id: 'concrete', name: { en: 'Concrete Model', zh: '水泥建築模型' }, hint: { en: 'Switch day and night, turn the lights on.', zh: '切換日夜，開燈睇下。' }, size: [100, 100, 65],
+  { id: 'concrete', name: { en: 'Concrete Model', zh: '水泥建築模型' }, hint: { en: 'Switch day and night, turn the lights on.', zh: '切換日夜，開燈睇下。' }, size: [100, 100, 76],
     init: () => ({ night: false, lit: false }), scene: cmScene,
     actions: [
       { label: { en: 'Day / Night', zh: '日夜切換' }, fn: (st) => { st.night = !st.night; } },
@@ -1133,7 +1312,7 @@ const TOY_DEFS = [
       { label: { en: 'Shuffle', zh: '打亂' }, fn: rkShuffle },
       { label: { en: 'Reset', zh: '還原' }, fn: (st) => { const f = rkFresh(); st.U = f.U; st.F = f.F; st.L = f.L; st.moves = 0; } },
     ] },
-  { id: 'transformer', name: { en: 'Transformer', zh: '變形金剛' }, hint: { en: 'Press Transform and watch it change form.', zh: '撳變形，睇住佢變身。' }, size: [80, 80, 56],
+  { id: 'transformer', name: { en: 'Transformer', zh: '變形金剛' }, hint: { en: 'Press Transform and watch it change form.', zh: '撳變形，睇住佢變身。' }, size: [80, 80, 58],
     init: () => ({ t: 0, target: 0, anim: false }), scene: tfScene,
     stats: st => [{ label: { en: 'Form', zh: '形態' }, value: st.t > 0.5 ? toyT({ en: 'Car', zh: '汽車' }) : toyT({ en: 'Robot', zh: '機械人' }) }],
     actions: [
@@ -1190,6 +1369,7 @@ document.getElementById('proUnlock').onclick = toyUnlock;
 document.getElementById('proClose').onclick = () => document.getElementById('proModal').classList.remove('open');
 document.getElementById('proModal').addEventListener('click', e => { if (e.target.id === 'proModal') e.target.classList.remove('open'); });
 toyApplyLang();
+toyApplyMat(); toyRenderMats();
 toyPick('marble');
 </script>
 </body></html>
