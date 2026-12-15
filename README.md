@@ -1,4 +1,4 @@
-# TOY-MO
+# TOY
 
 Eleven interactive toy figures, hand-inked and isometric. An [Mountain Grey Lab](https://openx-mo.vercel.app) project.
 
